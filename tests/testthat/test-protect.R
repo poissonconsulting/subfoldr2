@@ -355,7 +355,7 @@ test_that("protect argument overrides sbf.protect", {
     file.path(sbf_get_main(), "objects/x.rds")
   )
   expect_identical(sbf_load_object("x"), 2)
-  expect_identical(
+  expect_identical( # with sbf_save_objects() (plural)
     sbf_save_objects(protect = "none"),
     file.path(sbf_get_main(), "objects/x.rds")
   )
