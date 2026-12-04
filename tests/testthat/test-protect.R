@@ -362,7 +362,9 @@ test_that("protect argument overrides sbf.protect", {
 
   sbf_set_sub("sub")
   sbf_save_object(x)
+  expect_true(dir.exists(file.path(sbf_get_main(), "objects", "sub")))
   expect_identical(sbf_set_sub("sub", rm = TRUE, protect = "files"), "sub")
+  expect_false(dir.exists(file.path(sbf_get_main(), "objects", "sub")))
 
   withr::local_options(sbf.protect = "none")
   sbf_save_object(x)
