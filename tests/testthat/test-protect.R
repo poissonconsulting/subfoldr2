@@ -343,7 +343,7 @@ test_that("protect = 'files' does not affect rm = TRUE", {
   )
 })
 
-test_that("protect argument overrides sbf.protect", {
+test_that("protect = 'none' overrides sbf.protect = 'all' when saving", {
   local_main()
   withr::local_options(sbf.protect = "all", sbf.ask = FALSE)
 
@@ -359,18 +359,29 @@ test_that("protect argument overrides sbf.protect", {
     sbf_save_objects(protect = "none"),
     file.path(sbf_get_main(), "objects/x.rds")
   )
+})
 
+test_that("protect = 'files' overrides sbf.protect = 'all' when removing a sub folder", {
+  local_main()
+  withr::local_options(sbf.protect = "all", sbf.ask = FALSE)
+
+  x <- 1
   sbf_set_sub("sub")
   sbf_save_object(x)
   expect_true(dir.exists(file.path(sbf_get_main(), "objects", "sub")))
   expect_identical(sbf_set_sub("sub", rm = TRUE, protect = "files"), "sub")
   expect_false(dir.exists(file.path(sbf_get_main(), "objects", "sub")))
+})
 
-  withr::local_options(sbf.protect = "none")
+test_that("protect = 'files' overrides sbf.protect = 'none' when saving", {
+  local_main()
+  withr::local_options(sbf.protect = "none", sbf.ask = FALSE)
+
+  x <- 1
   sbf_save_object(x)
   expect_error(
     sbf_save_object(x, protect = "files"),
-    exists_regexp("objects/sub/x[.]rds"),
+    exists_regexp("objects/x[.]rds"),
     class = "chk_error"
   )
 })
