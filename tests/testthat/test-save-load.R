@@ -1374,34 +1374,27 @@ test_that("plot", {
 
   # tests for checking that data for different patchwork patches save
   # individually and redundantly
-  p_patches <-
-    patchwork:::`/.ggplot`(
-      ggplot2:::`+`(
-        (ggplot2::ggplot(datasets::mtcars) +
-          ggplot2::geom_line(ggplot2::aes(mpg, cyl, color = cyl))),
-        (ggplot2::ggplot() +
-          ggplot2::geom_line(
-            ggplot2::aes(Sepal.Length, Petal.Length),
-            datasets::iris
-          ))
-      ),
-      ggplot2:::`+`(
-        (ggplot2::ggplot() +
-          ggplot2::geom_point(
-            ggplot2::aes(mpg, cyl, color = cyl),
-            datasets::mtcars
-          )),
-        ggplot2:::`+`(
-          (ggplot2::ggplot(datasets::iris) +
-            ggplot2::geom_point(ggplot2::aes(Sepal.Length, Petal.Length))),
-          (ggplot2::ggplot() +
-            ggplot2::geom_point(
-              ggplot2::aes(Sepal.Length, Petal.Length, color = Species),
-              datasets::iris
-            ))
-        )
-      )
+  skip_if_not_installed("patchwork")
+  p_patch1 <- ggplot2::ggplot(datasets::mtcars) +
+    ggplot2::geom_line(ggplot2::aes(mpg, cyl, color = cyl))
+  p_patch2 <- ggplot2::ggplot() +
+    ggplot2::geom_line(
+      ggplot2::aes(Sepal.Length, Petal.Length),
+      datasets::iris
     )
+  p_patch3 <- ggplot2::ggplot() +
+    ggplot2::geom_point(
+      ggplot2::aes(mpg, cyl, color = cyl),
+      datasets::mtcars
+    )
+  p_patch4 <- ggplot2::ggplot(datasets::iris) +
+    ggplot2::geom_point(ggplot2::aes(Sepal.Length, Petal.Length))
+  p_patch5 <- ggplot2::ggplot() +
+    ggplot2::geom_point(
+      ggplot2::aes(Sepal.Length, Petal.Length, color = Species),
+      datasets::iris
+    )
+  p_patches <- (p_patch1 + p_patch2) / (p_patch3 + (p_patch4 + p_patch5))
 
   expect_identical(
     sbf_save_plot(p_patches),
