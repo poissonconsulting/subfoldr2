@@ -15,7 +15,8 @@ sbf_as_md(
   proportion = FALSE,
   format_column = list(),
   round_as_estimate = character(0),
-  no_big_mark = character(0)
+  no_big_mark = character(0),
+  no_big_mark_year = TRUE
 )
 ```
 
@@ -60,8 +61,16 @@ sbf_as_md(
 
 - no_big_mark:
 
-  A character vector of numeric columns (e.g. `year`) to format without
+  A character vector of numeric columns (e.g. `tag`) to format without
   commas as thousands separators in the `.md` file.
+
+- no_big_mark_year:
+
+  A flag specifying whether to also format the year columns without
+  commas as thousands separators in the `.md` file. The year columns are
+  the numeric columns with year as a word of their name (e.g. `Year`,
+  `brood_year`, and `StartYear` but not `Yearlings`) whose values are
+  all whole numbers from 1900 to 2100.
 
 ## Value
 
@@ -71,9 +80,10 @@ A character vector of the lines of the table in markdown format.
 
 Numeric columns are right-aligned with their decimal points aligned
 using spaces and commas as thousands separators for numbers of 1000 or
-more except in the columns named by `no_big_mark`. Other columns,
-including numbers stored as character, are left-aligned. List columns
-and the geometry column of sf objects are dropped.
+more except in the columns named by `no_big_mark` and, if
+`no_big_mark_year` is `TRUE`, the year columns. Other columns, including
+numbers stored as character, are left-aligned. List columns and the
+geometry column of sf objects are dropped.
 
 ## See also
 
@@ -99,11 +109,15 @@ writeLines(sbf_as_md(x, round = TRUE))
 #> | bIntercept |     0.53 |  0.21 |  0.87 |
 #> | bYear      |    12.3  |  9.9  | 15    |
 writeLines(sbf_as_md(data.frame(year = 2025L, count = 1500L)))
-#> |  year | count |
-#> | ----: | ----: |
-#> | 2,025 | 1,500 |
-writeLines(sbf_as_md(data.frame(year = 2025L), no_big_mark = "year"))
-#> | year |
+#> | year | count |
+#> | ---: | ----: |
+#> | 2025 | 1,500 |
+writeLines(sbf_as_md(data.frame(year = 2025L), no_big_mark_year = FALSE))
+#> |  year |
+#> | ----: |
+#> | 2,025 |
+writeLines(sbf_as_md(data.frame(tag = 2025L), no_big_mark = "tag"))
+#> |  tag |
 #> | ---: |
 #> | 2025 |
 ```

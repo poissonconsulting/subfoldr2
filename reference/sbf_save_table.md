@@ -19,6 +19,7 @@ sbf_save_table(
   format_column = list(),
   round_as_estimate = character(0),
   no_big_mark = character(0),
+  no_big_mark_year = TRUE,
   drop_sd = FALSE
 )
 ```
@@ -86,8 +87,16 @@ sbf_save_table(
 
 - no_big_mark:
 
-  A character vector of numeric columns (e.g. `year`) to format without
+  A character vector of numeric columns (e.g. `tag`) to format without
   commas as thousands separators in the `.md` file.
+
+- no_big_mark_year:
+
+  A flag specifying whether to also format the year columns without
+  commas as thousands separators in the `.md` file. The year columns are
+  the numeric columns with year as a word of their name (e.g. `Year`,
+  `brood_year`, and `StartYear` but not `Yearlings`) whose values are
+  all whole numbers from 1900 to 2100.
 
 - drop_sd:
 
@@ -114,9 +123,10 @@ place. Other double columns are rounded to four significant digits,
 without adding trailing zeros beyond the digits of the value, while
 integer columns are not rounded. Significant trailing zeros are
 retained, commas are used as thousands separators for numbers of 1000 or
-more except in the columns named by `no_big_mark`, and numeric columns
-are padded with spaces to align their decimal points. The `.md` file is
-not saved if `getOption("sbf.save_md")` is `FALSE`, in which case any
+more except in the columns named by `no_big_mark` and, if
+`no_big_mark_year` is `TRUE`, the year columns, and numeric columns are
+padded with spaces to align their decimal points. The `.md` file is not
+saved if `getOption("sbf.save_md")` is `FALSE`, in which case any
 existing `.md` file for the table is deleted.
 
 ## References
@@ -166,6 +176,7 @@ sbf_save_table(
   format_column = list(zscore ~ round(., 1))
 )
 sbf_save_table(ppc, round_as_estimate = "observed")
-sbf_save_table(counts, no_big_mark = "year")
+sbf_save_table(counts, no_big_mark = "tag")
+sbf_save_table(counts, no_big_mark_year = FALSE)
 } # }
 ```

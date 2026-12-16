@@ -61,6 +61,7 @@ By default it saves the last plot to be modified or created.</p>
 <span>  format_column <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  round_as_estimate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="fl">0</span><span class="op">)</span>,</span>
 <span>  no_big_mark <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="fl">0</span><span class="op">)</span>,</span>
+<span>  no_big_mark_year <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  drop_sd <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -165,8 +166,16 @@ columns must also be proportions.</p></dd>
 
 
 <dt id="arg-no-big-mark">no_big_mark<a class="anchor" aria-label="anchor" href="#arg-no-big-mark"></a></dt>
-<dd><p>A character vector of numeric columns (e.g. <code>year</code>) to
+<dd><p>A character vector of numeric columns (e.g. <code>tag</code>) to
 format without commas as thousands separators in the <code>.md</code> file.</p></dd>
+
+
+<dt id="arg-no-big-mark-year">no_big_mark_year<a class="anchor" aria-label="anchor" href="#arg-no-big-mark-year"></a></dt>
+<dd><p>A flag specifying whether to also format the year
+columns without commas as thousands separators in the <code>.md</code> file.
+The year columns are the numeric columns with year as a word of their
+name (e.g. <code>Year</code>, <code>brood_year</code>, and <code>StartYear</code> but not <code>Yearlings</code>)
+whose values are all whole numbers from 1900 to 2100.</p></dd>
 
 
 <dt id="arg-drop-sd">drop_sd<a class="anchor" aria-label="anchor" href="#arg-drop-sd"></a></dt>

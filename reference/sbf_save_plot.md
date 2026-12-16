@@ -26,6 +26,7 @@ sbf_save_plot(
   format_column = list(),
   round_as_estimate = character(0),
   no_big_mark = character(0),
+  no_big_mark_year = TRUE,
   drop_sd = FALSE
 )
 ```
@@ -128,8 +129,16 @@ sbf_save_plot(
 
 - no_big_mark:
 
-  A character vector of numeric columns (e.g. `year`) to format without
+  A character vector of numeric columns (e.g. `tag`) to format without
   commas as thousands separators in the `.md` file.
+
+- no_big_mark_year:
+
+  A flag specifying whether to also format the year columns without
+  commas as thousands separators in the `.md` file. The year columns are
+  the numeric columns with year as a word of their name (e.g. `Year`,
+  `brood_year`, and `StartYear` but not `Yearlings`) whose values are
+  all whole numbers from 1900 to 2100.
 
 - drop_sd:
 
