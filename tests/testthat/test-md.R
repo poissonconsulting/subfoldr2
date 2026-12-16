@@ -378,13 +378,13 @@ test_that("year columns have year as a word of their name", {
   expect_identical(year_columns(data.frame()), character(0))
 })
 
-test_that("year columns are whole numbers from 1000 to 2999", {
-  expect_identical(year_columns(data.frame(year = c(1000, 2999))), "year")
+test_that("year columns are whole numbers from 1900 to 2100", {
+  expect_identical(year_columns(data.frame(year = c(1900, 2100))), "year")
   expect_identical(year_columns(data.frame(year = c(2024L, NA))), "year")
   expect_identical(year_columns(data.frame(year = integer(0))), "year")
-  expect_identical(year_columns(data.frame(year = c(2024, 999))), character(0))
+  expect_identical(year_columns(data.frame(year = c(2024, 1899))), character(0))
   expect_identical(
-    year_columns(data.frame(year = c(2024, 3000))),
+    year_columns(data.frame(year = c(2024, 2101))),
     character(0)
   )
   expect_identical(

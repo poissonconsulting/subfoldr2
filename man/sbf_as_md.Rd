@@ -48,7 +48,7 @@ format without commas as thousands separators in the \code{.md} file.}
 columns without commas as thousands separators in the \code{.md} file.
 The year columns are the numeric columns with year as a word of their
 name (e.g. \code{Year}, \code{brood_year} and \code{StartYear} but not \code{Yearlings})
-whose values are all whole numbers from 1000 to 2999.}
+whose values are all whole numbers from 1900 to 2100.}
 }
 \value{
 A character vector of the lines of the table in markdown format.
