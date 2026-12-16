@@ -79,7 +79,7 @@ test_that("sbf_save_table does not use thousands separators in year columns by d
       "| 2025 |       980 |"
     )
   )
-  sbf_save_table(counts, no_big_mark = character(0))
+  sbf_save_table(counts, no_big_mark_year = FALSE)
   expect_identical(
     sbf_load_table_md("counts"),
     c(
@@ -93,12 +93,13 @@ test_that("sbf_save_table does not use thousands separators in year columns by d
   expect_identical(
     sbf_load_table_md("counts"),
     c(
-      "|  Year | Yearlings |",
-      "| ----: | --------: |",
-      "| 2,024 |      1500 |",
-      "| 2,025 |       980 |"
+      "| Year | Yearlings |",
+      "| ---: | --------: |",
+      "| 2024 |      1500 |",
+      "| 2025 |       980 |"
     )
   )
+  expect_snapshot(sbf_save_table(counts, no_big_mark_year = NA), error = TRUE)
 })
 
 test_that("sbf_save_plot does not use thousands separators in year columns by default", {
@@ -120,7 +121,7 @@ test_that("sbf_save_plot does not use thousands separators in year columns by de
       "| 2025 |   980 |"
     )
   )
-  sbf_save_plot(gp, "counts", no_big_mark = character(0))
+  sbf_save_plot(gp, "counts", no_big_mark_year = FALSE)
   expect_identical(readLines(path)[3], "| 2,024 | 1,500 |")
 })
 
@@ -330,7 +331,7 @@ test_that("no_big_mark columns do not have thousands separators", {
     c("| year |", "| ---: |", "| 2024 |", "| 2025 |")
   )
   expect_identical(
-    sbf_as_md(x["year"], no_big_mark = character(0)),
+    sbf_as_md(x["year"], no_big_mark_year = FALSE),
     c("|  year |", "| ----: |", "| 2,024 |", "| 2,025 |")
   )
   # character values returned by format_column are used as is
@@ -383,7 +384,8 @@ test_that("no_big_mark columns must be numeric columns in x", {
   expect_snapshot(sbf_as_md(x, no_big_mark = "yr"), error = TRUE)
   expect_snapshot(sbf_as_md(x, no_big_mark = "site"), error = TRUE)
   expect_snapshot(sbf_as_md(x, no_big_mark = NA_character_), error = TRUE)
-  expect_snapshot(sbf_as_md(x, no_big_mark = 1), error = TRUE)
+  expect_snapshot(sbf_as_md(x, no_big_mark = NULL), error = TRUE)
+  expect_snapshot(sbf_as_md(x, no_big_mark_year = 1), error = TRUE)
 })
 
 test_that("rounding up to a power of ten drops the extra decimal place", {

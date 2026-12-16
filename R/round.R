@@ -53,8 +53,8 @@ sbf_round_data <- function(
 #'
 #' Numeric columns are right-aligned with their decimal points aligned using
 #' spaces and commas as thousands separators for numbers of 1000 or more
-#' except in the columns named by `no_big_mark`, which by default are the
-#' year columns.
+#' except in the columns named by `no_big_mark` and, if `no_big_mark_year` is
+#' `TRUE`, the year columns.
 #' Other columns, including numbers stored as character, are left-aligned.
 #' List columns and the geometry column of sf objects are dropped.
 #'
@@ -77,6 +77,7 @@ sbf_round_data <- function(
 #' writeLines(sbf_as_md(x))
 #' writeLines(sbf_as_md(x, round = TRUE))
 #' writeLines(sbf_as_md(data.frame(year = 2025L, count = 1500L)))
+#' writeLines(sbf_as_md(data.frame(year = 2025L), no_big_mark_year = FALSE))
 #' writeLines(sbf_as_md(data.frame(tag = 2025L), no_big_mark = "tag"))
 sbf_as_md <- function(
   x,
@@ -84,17 +85,16 @@ sbf_as_md <- function(
   proportion = FALSE,
   format_column = list(),
   round_as_estimate = character(0),
-  no_big_mark = NULL
+  no_big_mark = character(0),
+  no_big_mark_year = TRUE
 ) {
   chk_s3_class(x, "data.frame")
   chk_flag(round)
-  chk_null_or(no_big_mark, vld = vld_character)
+  chk_flag(no_big_mark_year)
+  chk_character(no_big_mark)
   chk_not_any_na(no_big_mark)
   chk_unique(no_big_mark)
   chk_no_big_mark(no_big_mark, x)
-  if (is.null(no_big_mark)) {
-    no_big_mark <- year_columns(x)
-  }
   if (round) {
     chk_flag(proportion)
     chk_list(format_column)
@@ -116,6 +116,9 @@ sbf_as_md <- function(
       "`proportion`, `format_column` and `round_as_estimate` must not be set when `round = FALSE`.",
       call = rlang::current_call()
     )
+  }
+  if (no_big_mark_year) {
+    no_big_mark <- union(no_big_mark, year_columns(x))
   }
   md_table(
     x,

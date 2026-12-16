@@ -492,8 +492,8 @@ sbf_save_string <- function(
 #' are not rounded.
 #' Significant trailing zeros are retained, commas are used as thousands
 #' separators for numbers of 1000 or more except in the columns named by
-#' `no_big_mark`, which by default are the year columns, and numeric columns
-#' are padded with spaces to align their decimal points.
+#' `no_big_mark` and, if `no_big_mark_year` is `TRUE`, the year columns, and
+#' numeric columns are padded with spaces to align their decimal points.
 #' The `.md` file is not saved if `getOption("sbf.save_md")` is `FALSE`, in
 #' which case any existing `.md` file for the table is deleted.
 #'
@@ -519,9 +519,11 @@ sbf_save_string <- function(
 #'   (e.g. an `observed` value compared with the estimate). Rows with a
 #'   missing estimate are formatted as data. If `proportion = TRUE` the
 #'   columns must also be proportions.
-#' @param no_big_mark A character vector of numeric columns to format
-#'   without commas as thousands separators in the `.md` file.
-#'   If `NULL` (the default) the numeric columns with year as a word of their
+#' @param no_big_mark A character vector of numeric columns (e.g. `tag`) to
+#'   format without commas as thousands separators in the `.md` file.
+#' @param no_big_mark_year A flag specifying whether to also format the year
+#'   columns without commas as thousands separators in the `.md` file.
+#'   The year columns are the numeric columns with year as a word of their
 #'   name (e.g. `Year`, `brood_year` and `StartYear` but not `Yearlings`).
 #' @param drop_sd A flag specifying whether to drop the `sd` column from the
 #'   `.md` file after using it to round `estimate`, `lower` and `upper`.
@@ -541,8 +543,8 @@ sbf_save_string <- function(
 #'   format_column = list(zscore ~ round(., 1))
 #' )
 #' sbf_save_table(ppc, round_as_estimate = "observed")
-#' sbf_save_table(counts)
-#' sbf_save_table(counts, no_big_mark = character(0))
+#' sbf_save_table(counts, no_big_mark = "tag")
+#' sbf_save_table(counts, no_big_mark_year = FALSE)
 #' }
 sbf_save_table <- function(
   x,
@@ -556,7 +558,8 @@ sbf_save_table <- function(
   proportion = FALSE,
   format_column = list(),
   round_as_estimate = character(0),
-  no_big_mark = NULL,
+  no_big_mark = character(0),
+  no_big_mark_year = TRUE,
   drop_sd = FALSE
 ) {
   x_name <- chk_deparse(x_name)
@@ -588,12 +591,13 @@ sbf_save_table <- function(
   if (proportion) {
     chk_proportion_cols(x, round_as_estimate)
   }
-  chk_null_or(no_big_mark, vld = vld_character)
+  chk_character(no_big_mark)
   chk_not_any_na(no_big_mark)
   chk_unique(no_big_mark)
   chk_no_big_mark(no_big_mark, x)
-  if (is.null(no_big_mark)) {
-    no_big_mark <- year_columns(x)
+  chk_flag(no_big_mark_year)
+  if (no_big_mark_year) {
+    no_big_mark <- union(no_big_mark, year_columns(x))
   }
   chk_flag(drop_sd)
   chk_drop_sd(drop_sd, x)
@@ -888,7 +892,8 @@ sbf_save_plot <- function(
   proportion = FALSE,
   format_column = list(),
   round_as_estimate = character(0),
-  no_big_mark = NULL,
+  no_big_mark = character(0),
+  no_big_mark_year = TRUE,
   drop_sd = FALSE
 ) {
   if (!missing(drop_uninformative_cols)) {
@@ -932,9 +937,10 @@ sbf_save_plot <- function(
   chk_character(round_as_estimate)
   chk_not_any_na(round_as_estimate)
   chk_unique(round_as_estimate)
-  chk_null_or(no_big_mark, vld = vld_character)
+  chk_character(no_big_mark)
   chk_not_any_na(no_big_mark)
   chk_unique(no_big_mark)
+  chk_flag(no_big_mark_year)
   chk_flag(drop_sd)
 
   # patchwork plots are split into their individual plots; a simple ggplot is
@@ -1011,10 +1017,9 @@ sbf_save_plot <- function(
         TRUE
       )]
       round_as_estimate <- intersect(round_as_estimate, cols)
-      no_big_mark <- if (is.null(no_big_mark)) {
-        year_columns(data)
-      } else {
-        intersect(no_big_mark, cols)
+      no_big_mark <- intersect(no_big_mark, cols)
+      if (no_big_mark_year) {
+        no_big_mark <- union(no_big_mark, year_columns(data))
       }
       # an sd dropped as uninformative is still used for rounding
       if (drop_sd && nrow(data) && !"sd" %in% cols) {

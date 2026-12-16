@@ -23,7 +23,8 @@ sbf_save_plot(
   proportion = FALSE,
   format_column = list(),
   round_as_estimate = character(0),
-  no_big_mark = NULL,
+  no_big_mark = character(0),
+  no_big_mark_year = TRUE,
   drop_sd = FALSE
 )
 }
@@ -87,9 +88,12 @@ file to the same number of decimal places as \code{estimate} in the same row
 missing estimate are formatted as data. If \code{proportion = TRUE} the
 columns must also be proportions.}
 
-\item{no_big_mark}{A character vector of numeric columns to format
-without commas as thousands separators in the \code{.md} file.
-If \code{NULL} (the default) the numeric columns with year as a word of their
+\item{no_big_mark}{A character vector of numeric columns (e.g. \code{tag}) to
+format without commas as thousands separators in the \code{.md} file.}
+
+\item{no_big_mark_year}{A flag specifying whether to also format the year
+columns without commas as thousands separators in the \code{.md} file.
+The year columns are the numeric columns with year as a word of their
 name (e.g. \code{Year}, \code{brood_year} and \code{StartYear} but not \code{Yearlings}).}
 
 \item{drop_sd}{A flag specifying whether to drop the \code{sd} column from the
