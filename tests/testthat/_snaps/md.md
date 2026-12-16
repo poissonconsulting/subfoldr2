@@ -6,6 +6,14 @@
       Error in `sbf_save_table()`:
       ! `no_big_mark` columns must be in `x`: 'yr' not found.
 
+# sbf_save_table does not use thousands separators in year columns by default
+
+    Code
+      sbf_save_table(counts, no_big_mark_year = NA)
+    Condition
+      Error in `sbf_save_table()`:
+      ! `no_big_mark_year` must be a flag (TRUE or FALSE).
+
 # sbf_save_table validates proportion and format_column
 
     Code
@@ -199,6 +207,22 @@
     Condition
       Error in `sbf_as_md()`:
       ! `no_big_mark` must not have any missing values.
+
+---
+
+    Code
+      sbf_as_md(x, no_big_mark = NULL)
+    Condition
+      Error in `sbf_as_md()`:
+      ! `no_big_mark` must be character.
+
+---
+
+    Code
+      sbf_as_md(x, no_big_mark_year = 1)
+    Condition
+      Error in `sbf_as_md()`:
+      ! `no_big_mark_year` must be a flag (TRUE or FALSE).
 
 # round_as_estimate rounds columns to the precision of the estimate
 
