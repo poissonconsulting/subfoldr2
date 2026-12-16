@@ -94,7 +94,8 @@ format without commas as thousands separators in the \code{.md} file.}
 \item{no_big_mark_year}{A flag specifying whether to also format the year
 columns without commas as thousands separators in the \code{.md} file.
 The year columns are the numeric columns with year as a word of their
-name (e.g. \code{Year}, \code{brood_year} and \code{StartYear} but not \code{Yearlings}).}
+name (e.g. \code{Year}, \code{brood_year} and \code{StartYear} but not \code{Yearlings})
+whose values are all whole numbers from 1000 to 2999.}
 
 \item{drop_sd}{A flag specifying whether to drop the \code{sd} column from the
 \code{.md} file after using it to round \code{estimate}, \code{lower} and \code{upper}.

@@ -524,7 +524,8 @@ sbf_save_string <- function(
 #' @param no_big_mark_year A flag specifying whether to also format the year
 #'   columns without commas as thousands separators in the `.md` file.
 #'   The year columns are the numeric columns with year as a word of their
-#'   name (e.g. `Year`, `brood_year` and `StartYear` but not `Yearlings`).
+#'   name (e.g. `Year`, `brood_year` and `StartYear` but not `Yearlings`)
+#'   whose values are all whole numbers from 1000 to 2999.
 #' @param drop_sd A flag specifying whether to drop the `sd` column from the
 #'   `.md` file after using it to round `estimate`, `lower` and `upper`.
 #'   If `TRUE` there must be a numeric `sd` column.

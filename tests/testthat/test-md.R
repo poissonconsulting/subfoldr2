@@ -346,20 +346,20 @@ test_that("no_big_mark columns do not have thousands separators", {
   )
 })
 
-test_that("year columns have year as a word of their name and are numeric", {
+test_that("year columns have year as a word of their name", {
   x <- data.frame(
-    Year = 1L,
-    year = 1,
-    YEAR = 1,
-    BroodYear = 1,
-    brood_year = 1,
-    year.start = 1,
-    YearClass = 1,
-    Year2 = 1,
-    Yearlings = 1,
-    years = 1,
-    yearly = 1,
-    count = 1
+    Year = 2024L,
+    year = 2024,
+    YEAR = 2024,
+    BroodYear = 2024,
+    brood_year = 2024,
+    year.start = 2024,
+    YearClass = 2024,
+    Year2 = 2024,
+    Yearlings = 2024,
+    years = 2024,
+    yearly = 2024,
+    count = 2024
   )
   expect_identical(
     year_columns(x),
@@ -374,9 +374,29 @@ test_that("year columns have year as a word of their name and are numeric", {
       "Year2"
     )
   )
-  expect_identical(year_columns(data.frame(year = "2024")), character(0))
-  expect_identical(year_columns(data.frame(count = 1)), character(0))
+  expect_identical(year_columns(data.frame(count = 2024)), character(0))
   expect_identical(year_columns(data.frame()), character(0))
+})
+
+test_that("year columns are whole numbers from 1000 to 2999", {
+  expect_identical(year_columns(data.frame(year = c(1000, 2999))), "year")
+  expect_identical(year_columns(data.frame(year = c(2024L, NA))), "year")
+  expect_identical(year_columns(data.frame(year = integer(0))), "year")
+  expect_identical(year_columns(data.frame(year = c(2024, 999))), character(0))
+  expect_identical(
+    year_columns(data.frame(year = c(2024, 3000))),
+    character(0)
+  )
+  expect_identical(
+    year_columns(data.frame(year = c(2024, 2024.5))),
+    character(0)
+  )
+  expect_identical(year_columns(data.frame(year = c(2024, Inf))), character(0))
+  expect_identical(year_columns(data.frame(year = "2024")), character(0))
+  expect_identical(
+    sbf_as_md(data.frame(year = c(2024, 12000))),
+    c("|   year |", "| -----: |", "|  2,024 |", "| 12,000 |")
+  )
 })
 
 test_that("no_big_mark columns must be numeric columns in x", {
