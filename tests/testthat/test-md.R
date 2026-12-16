@@ -63,6 +63,67 @@ test_that("sbf_save_table does not use thousands separators in no_big_mark", {
   expect_snapshot(sbf_save_table(counts, no_big_mark = "yr"), error = TRUE)
 })
 
+test_that("sbf_save_table does not use thousands separators in year columns by default", {
+  sbf_reset()
+  sbf_set_main(file.path(withr::local_tempdir(), "output"))
+  withr::defer(sbf_reset())
+
+  counts <- data.frame(Year = c(2024L, 2025L), Yearlings = c(1500L, 980L))
+  sbf_save_table(counts)
+  expect_identical(
+    sbf_load_table_md("counts"),
+    c(
+      "| Year | Yearlings |",
+      "| ---: | --------: |",
+      "| 2024 |     1,500 |",
+      "| 2025 |       980 |"
+    )
+  )
+  sbf_save_table(counts, no_big_mark = character(0))
+  expect_identical(
+    sbf_load_table_md("counts"),
+    c(
+      "|  Year | Yearlings |",
+      "| ----: | --------: |",
+      "| 2,024 |     1,500 |",
+      "| 2,025 |       980 |"
+    )
+  )
+  sbf_save_table(counts, no_big_mark = "Yearlings")
+  expect_identical(
+    sbf_load_table_md("counts"),
+    c(
+      "|  Year | Yearlings |",
+      "| ----: | --------: |",
+      "| 2,024 |      1500 |",
+      "| 2,025 |       980 |"
+    )
+  )
+})
+
+test_that("sbf_save_plot does not use thousands separators in year columns by default", {
+  sbf_reset()
+  sbf_set_main(file.path(withr::local_tempdir(), "output"))
+  withr::defer(sbf_reset())
+
+  data <- data.frame(Year = c(2024L, 2025L), count = c(1500L, 980L))
+  gp <- ggplot2::ggplot(data, ggplot2::aes(x = Year, y = count)) +
+    ggplot2::geom_point()
+  sbf_save_plot(gp, "counts")
+  path <- file.path(sbf_get_main(), "plots", "counts.md")
+  expect_identical(
+    readLines(path),
+    c(
+      "| Year | count |",
+      "| ---: | ----: |",
+      "| 2024 | 1,500 |",
+      "| 2025 |   980 |"
+    )
+  )
+  sbf_save_plot(gp, "counts", no_big_mark = character(0))
+  expect_identical(readLines(path)[3], "| 2,024 | 1,500 |")
+})
+
 test_that("sbf_save_table md does not affect listing or loading tables", {
   sbf_reset()
   sbf_set_main(file.path(withr::local_tempdir(), "output"))
@@ -266,6 +327,10 @@ test_that("no_big_mark columns do not have thousands separators", {
   )
   expect_identical(
     sbf_as_md(x["year"]),
+    c("| year |", "| ---: |", "| 2024 |", "| 2025 |")
+  )
+  expect_identical(
+    sbf_as_md(x["year"], no_big_mark = character(0)),
     c("|  year |", "| ----: |", "| 2,024 |", "| 2,025 |")
   )
   # character values returned by format_column are used as is
@@ -280,11 +345,45 @@ test_that("no_big_mark columns do not have thousands separators", {
   )
 })
 
+test_that("year columns have year as a word of their name and are numeric", {
+  x <- data.frame(
+    Year = 1L,
+    year = 1,
+    YEAR = 1,
+    BroodYear = 1,
+    brood_year = 1,
+    year.start = 1,
+    YearClass = 1,
+    Year2 = 1,
+    Yearlings = 1,
+    years = 1,
+    yearly = 1,
+    count = 1
+  )
+  expect_identical(
+    year_columns(x),
+    c(
+      "Year",
+      "year",
+      "YEAR",
+      "BroodYear",
+      "brood_year",
+      "year.start",
+      "YearClass",
+      "Year2"
+    )
+  )
+  expect_identical(year_columns(data.frame(year = "2024")), character(0))
+  expect_identical(year_columns(data.frame(count = 1)), character(0))
+  expect_identical(year_columns(data.frame()), character(0))
+})
+
 test_that("no_big_mark columns must be numeric columns in x", {
   x <- data.frame(year = 2024L, site = "a")
   expect_snapshot(sbf_as_md(x, no_big_mark = "yr"), error = TRUE)
   expect_snapshot(sbf_as_md(x, no_big_mark = "site"), error = TRUE)
   expect_snapshot(sbf_as_md(x, no_big_mark = NA_character_), error = TRUE)
+  expect_snapshot(sbf_as_md(x, no_big_mark = 1), error = TRUE)
 })
 
 test_that("rounding up to a power of ten drops the extra decimal place", {

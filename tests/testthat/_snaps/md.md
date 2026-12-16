@@ -200,6 +200,14 @@
       Error in `sbf_as_md()`:
       ! `no_big_mark` must not have any missing values.
 
+---
+
+    Code
+      sbf_as_md(x, no_big_mark = 1)
+    Condition
+      Error in `sbf_as_md()`:
+      ! `no_big_mark` must be character or NULL.
+
 # round_as_estimate rounds columns to the precision of the estimate
 
     Code

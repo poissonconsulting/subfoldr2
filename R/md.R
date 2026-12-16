@@ -246,6 +246,18 @@ signif_dp <- function(x, digits, proportion = FALSE) {
   settle_dp(x, fun(x), fun, proportion)
 }
 
+# numeric columns with year as a word of their name, e.g. Year, brood_year
+# and StartYear but not Yearlings or years
+year_columns <- function(x) {
+  words <- gsub("([[:lower:][:digit:]])([[:upper:]])", "\\1 \\2", names(x))
+  year <- grepl(
+    "(^|[^[:alpha:]])year([^[:alpha:]]|$)",
+    words,
+    ignore.case = TRUE
+  )
+  names(x)[year & vapply(x, is.numeric, TRUE)]
+}
+
 drop_big_mark <- function(x) {
   gsub(",", "", x, fixed = TRUE)
 }
