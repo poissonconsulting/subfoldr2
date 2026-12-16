@@ -255,7 +255,7 @@ is_year_values <- function(x) {
   all(x == trunc(x) & x >= 1900 & x <= 2100)
 }
 
-# numeric columns with year as a word of their name, e.g. Year, brood_year
+# numeric columns with year as a word of their name, e.g. Year, brood_year,
 # and StartYear but not Yearlings or years, whose values are all whole
 # numbers from 1900 to 2100
 year_columns <- function(x) {
