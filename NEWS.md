@@ -1,5 +1,12 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# subfoldr2 1.0.1.9033
+
+## Features
+
+- Leave thousands separators out of year columns by default (#239, #240).
+
+
 # subfoldr2 1.0.1.9032
 
 - Same as previous version.
