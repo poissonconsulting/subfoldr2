@@ -15,7 +15,8 @@ sbf_save_png(
   tag = "",
   notes = "",
   width = NA,
-  units = "in"
+  units = "in",
+  protect = getOption("sbf.protect", "none")
 )
 ```
 
@@ -62,6 +63,13 @@ sbf_save_png(
 - units:
 
   A string of the units. Can be "in" (default) or "mm" or "cm".
+
+- protect:
+
+  A string specifying which existing output is protected (by default
+  `getOption("sbf.protect", "none")`). If `"none"` an existing file with
+  the same name is replaced. If `"files"` or `"all"` an error is thrown
+  instead.
 
 ## See also
 

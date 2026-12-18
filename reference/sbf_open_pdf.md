@@ -11,7 +11,8 @@ sbf_open_pdf(
   sub = sbf_get_sub(),
   main = sbf_get_main(),
   width = 6,
-  height = width
+  height = width,
+  protect = getOption("sbf.protect", "none")
 )
 ```
 
@@ -38,6 +39,13 @@ sbf_open_pdf(
 - height:
 
   A positive number indicating the height in inches.
+
+- protect:
+
+  A string specifying which existing output is protected (by default
+  `getOption("sbf.protect", "none")`). If `"none"` an existing file with
+  the same name is replaced. If `"files"` or `"all"` an error is thrown
+  instead.
 
 ## See also
 

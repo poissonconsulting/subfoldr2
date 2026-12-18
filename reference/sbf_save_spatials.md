@@ -12,7 +12,8 @@ sbf_save_spatials(
   sub = sbf_get_sub(),
   main = sbf_get_main(),
   env = parent.frame(),
-  x_name = ".*"
+  x_name = ".*",
+  protect = getOption("sbf.protect", "none")
 )
 ```
 
@@ -35,6 +36,13 @@ sbf_save_spatials(
 - x_name:
 
   A string of the Perl-compatible regular expression to match.
+
+- protect:
+
+  A string specifying which existing output is protected (by default
+  `getOption("sbf.protect", "none")`). If `"none"` an existing file with
+  the same name is replaced. If `"files"` or `"all"` an error is thrown
+  instead.
 
 ## Value
 

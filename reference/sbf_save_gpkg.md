@@ -9,7 +9,8 @@ sbf_save_gpkg(
   x,
   x_name = substitute(x),
   sub = sbf_get_sub(),
-  main = sbf_get_main()
+  main = sbf_get_main(),
+  protect = getOption("sbf.protect", "none")
 )
 ```
 
@@ -32,6 +33,13 @@ sbf_save_gpkg(
 
   A string specifying the path to the main folder (by default the
   current main folder)
+
+- protect:
+
+  A string specifying which existing output is protected (by default
+  `getOption("sbf.protect", "none")`). If `"none"` an existing file with
+  the same name is replaced. If `"files"` or `"all"` an error is thrown
+  instead.
 
 ## Value
 

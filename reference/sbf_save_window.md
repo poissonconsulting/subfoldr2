@@ -16,7 +16,8 @@ sbf_save_window(
   width = NA,
   height = width,
   units = "in",
-  dpi = 300
+  dpi = 300,
+  protect = getOption("sbf.protect", "none")
 )
 ```
 
@@ -67,6 +68,13 @@ sbf_save_window(
 - dpi:
 
   A number of the resolution in dots per inch.
+
+- protect:
+
+  A string specifying which existing output is protected (by default
+  `getOption("sbf.protect", "none")`). If `"none"` an existing file with
+  the same name is replaced. If `"files"` or `"all"` an error is thrown
+  instead.
 
 ## See also
 

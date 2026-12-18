@@ -48,7 +48,8 @@
 <span>  tag <span class="op">=</span> <span class="st">""</span>,</span>
 <span>  notes <span class="op">=</span> <span class="st">""</span>,</span>
 <span>  width <span class="op">=</span> <span class="cn">NA</span>,</span>
-<span>  units <span class="op">=</span> <span class="st">"in"</span></span>
+<span>  units <span class="op">=</span> <span class="st">"in"</span>,</span>
+<span>  protect <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"sbf.protect"</span>, <span class="st">"none"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -96,6 +97,13 @@ current main folder)</p></dd>
 
 <dt id="arg-units">units<a class="anchor" aria-label="anchor" href="#arg-units"></a></dt>
 <dd><p>A string of the units. Can be "in" (default) or "mm" or "cm".</p></dd>
+
+
+<dt id="arg-protect">protect<a class="anchor" aria-label="anchor" href="#arg-protect"></a></dt>
+<dd><p>A string specifying which existing output is protected
+(by default <code>getOption("sbf.protect", "none")</code>).
+If <code>"none"</code> an existing file with the same name is replaced.
+If <code>"files"</code> or <code>"all"</code> an error is thrown instead.</p></dd>
 
 </dl></div>
     <div class="section level2">

@@ -5,7 +5,12 @@ Add to existing sub folder.
 ## Usage
 
 ``` r
-sbf_add_sub(..., rm = FALSE, ask = getOption("sbf.ask", TRUE))
+sbf_add_sub(
+  ...,
+  rm = FALSE,
+  ask = getOption("sbf.ask", TRUE),
+  protect = getOption("sbf.protect", "none")
+)
 ```
 
 ## Arguments
@@ -22,6 +27,13 @@ sbf_add_sub(..., rm = FALSE, ask = getOption("sbf.ask", TRUE))
 - ask:
 
   A flag specifying whether to ask before removing the existing folder.
+
+- protect:
+
+  A string specifying which existing output is protected (by default
+  `getOption("sbf.protect", "none")`). If `"all"` and `ask = FALSE` an
+  error is thrown instead of removing a folder that contains files.
+  `"none"` and `"files"` do not affect removal.
 
 ## Value
 

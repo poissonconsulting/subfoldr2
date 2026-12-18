@@ -13,7 +13,8 @@ sbf_save_string(
   main = sbf_get_main(),
   report = TRUE,
   tag = "",
-  notes = ""
+  notes = "",
+  protect = getOption("sbf.protect", "none")
 )
 ```
 
@@ -48,6 +49,13 @@ sbf_save_string(
 - notes:
 
   A string of additional notes to save with the metadata.
+
+- protect:
+
+  A string specifying which existing output is protected (by default
+  `getOption("sbf.protect", "none")`). If `"none"` an existing file with
+  the same name is replaced. If `"files"` or `"all"` an error is thrown
+  instead.
 
 ## Value
 

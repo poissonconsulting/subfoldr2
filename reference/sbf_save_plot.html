@@ -62,7 +62,8 @@ By default it saves the last plot to be modified or created.</p>
 <span>  round_as_estimate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="fl">0</span><span class="op">)</span>,</span>
 <span>  no_big_mark <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">character</a></span><span class="op">(</span><span class="fl">0</span><span class="op">)</span>,</span>
 <span>  no_big_mark_year <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  drop_sd <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  drop_sd <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  protect <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"sbf.protect"</span>, <span class="st">"none"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -183,6 +184,13 @@ whose values are all whole numbers from 1900 to 2100.</p></dd>
 <code>.md</code> file after using it to round <code>estimate</code>, <code>lower</code> and <code>upper</code>.
 If <code>TRUE</code> there must be a numeric <code>sd</code> column.
 The <code>.rds</code> and <code>.csv</code> files retain the <code>sd</code> column.</p></dd>
+
+
+<dt id="arg-protect">protect<a class="anchor" aria-label="anchor" href="#arg-protect"></a></dt>
+<dd><p>A string specifying which existing output is protected
+(by default <code>getOption("sbf.protect", "none")</code>).
+If <code>"none"</code> an existing file with the same name is replaced.
+If <code>"files"</code> or <code>"all"</code> an error is thrown instead.</p></dd>
 
 </dl></div>
     <div class="section level2">

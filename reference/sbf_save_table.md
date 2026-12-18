@@ -20,7 +20,8 @@ sbf_save_table(
   round_as_estimate = character(0),
   no_big_mark = character(0),
   no_big_mark_year = TRUE,
-  drop_sd = FALSE
+  drop_sd = FALSE,
+  protect = getOption("sbf.protect", "none")
 )
 ```
 
@@ -104,6 +105,13 @@ sbf_save_table(
   after using it to round `estimate`, `lower` and `upper`. If `TRUE`
   there must be a numeric `sd` column. The `.rds` and `.csv` files
   retain the `sd` column.
+
+- protect:
+
+  A string specifying which existing output is protected (by default
+  `getOption("sbf.protect", "none")`). If `"none"` an existing file with
+  the same name is replaced. If `"files"` or `"all"` an error is thrown
+  instead.
 
 ## Value
 

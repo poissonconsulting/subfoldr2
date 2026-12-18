@@ -7,7 +7,13 @@ which must have a defined projection.
 ## Usage
 
 ``` r
-sbf_save_spatial(x, x_name = NULL, sub = sbf_get_sub(), main = sbf_get_main())
+sbf_save_spatial(
+  x,
+  x_name = NULL,
+  sub = sbf_get_sub(),
+  main = sbf_get_main(),
+  protect = getOption("sbf.protect", "none")
+)
 ```
 
 ## Arguments
@@ -29,6 +35,13 @@ sbf_save_spatial(x, x_name = NULL, sub = sbf_get_sub(), main = sbf_get_main())
 
   A string specifying the path to the main folder (by default the
   current main folder)
+
+- protect:
+
+  A string specifying which existing output is protected (by default
+  `getOption("sbf.protect", "none")`). If `"none"` an existing file with
+  the same name is replaced. If `"files"` or `"all"` an error is thrown
+  instead.
 
 ## Value
 

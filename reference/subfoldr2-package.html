@@ -38,6 +38,30 @@
 
 
     <div class="section level2">
+    <h2 id="options">Options<a class="anchor" aria-label="anchor" href="#options"></a></h2>
+
+
+<p>The following global options can be set with <code><a href="https://rdrr.io/r/base/options.html" class="external-link">options()</a></code>.</p><ul><li><p><code>sbf.main</code>: A string of the path to the main folder (by default
+<code>"output"</code>). Set with <code><a href="sbf_set_main.html">sbf_set_main()</a></code>.</p></li>
+<li><p><code>sbf.sub</code>: A string of the path to the sub folder. Set with
+<code><a href="sbf_set_sub.html">sbf_set_sub()</a></code>.</p></li>
+<li><p><code>sbf.db_name</code>: A string of the database name (by default <code>"database"</code>).
+Set with <code><a href="sbf_set_db_name.html">sbf_set_db_name()</a></code>.</p></li>
+<li><p><code>sbf.ask</code>: A flag (by default <code>TRUE</code>) specifying whether to ask before
+deleting existing folders and files.</p></li>
+<li><p><code>sbf.quiet</code>: A flag specifying whether to silence messages.</p></li>
+<li><p><code>sbf.save_md</code>: A flag (by default <code>TRUE</code>) specifying whether
+<code><a href="sbf_save_table.html">sbf_save_table()</a></code> and <code><a href="sbf_save_plot.html">sbf_save_plot()</a></code> save a <code>.md</code> file.</p></li>
+<li><p><code>sbf.signif</code>: A positive whole number (by default <code>22</code>) of the
+significant digits <code><a href="sbf_save_number.html">sbf_save_number()</a></code> rounds to.</p></li>
+<li><p><code>sbf.protect</code>: A string (by default <code>"none"</code>) of the default for the
+<code>protect</code> argument, which specifies which existing output is protected.
+If <code>"files"</code> the save functions and <code><a href="sbf_open_pdf.html">sbf_open_pdf()</a></code> throw an error if a
+file they would write already exists.
+If <code>"all"</code> setting the main or sub folder with <code>rm = TRUE</code> and
+<code>ask = FALSE</code> also throws an error if the folder contains files.</p></li>
+</ul></div>
+    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Useful links:</p><ul><li><p><a href="https://poissonconsulting.github.io/subfoldr2">https://poissonconsulting.github.io/subfoldr2</a></p></li>
 </ul></div>

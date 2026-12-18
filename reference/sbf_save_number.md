@@ -13,7 +13,8 @@ sbf_save_number(
   report = TRUE,
   tag = "",
   notes = "",
-  signif = getOption("sbf.signif", 22)
+  signif = getOption("sbf.signif", 22),
+  protect = getOption("sbf.protect", "none")
 )
 ```
 
@@ -53,6 +54,13 @@ sbf_save_number(
 
   A positive whole number specifying the number of significant digits to
   round by.
+
+- protect:
+
+  A string specifying which existing output is protected (by default
+  `getOption("sbf.protect", "none")`). If `"none"` an existing file with
+  the same name is replaced. If `"files"` or `"all"` an error is thrown
+  instead.
 
 ## Value
 
