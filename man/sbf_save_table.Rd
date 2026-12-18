@@ -17,6 +17,7 @@ sbf_save_table(
   format_column = list(),
   round_as_estimate = character(0),
   no_big_mark = character(0),
+  no_big_mark_year = TRUE,
   drop_sd = FALSE,
   protect = getOption("sbf.protect", "none")
 )
@@ -59,8 +60,14 @@ file to the same number of decimal places as \code{estimate} in the same row
 missing estimate are formatted as data. If \code{proportion = TRUE} the
 columns must also be proportions.}
 
-\item{no_big_mark}{A character vector of numeric columns (e.g. \code{year}) to
+\item{no_big_mark}{A character vector of numeric columns (e.g. \code{tag}) to
 format without commas as thousands separators in the \code{.md} file.}
+
+\item{no_big_mark_year}{A flag specifying whether to also format the year
+columns without commas as thousands separators in the \code{.md} file.
+The year columns are the numeric columns with year as a word of their
+name (e.g. \code{Year}, \code{brood_year}, and \code{StartYear} but not \code{Yearlings})
+whose values are all whole numbers from 1900 to 2100.}
 
 \item{drop_sd}{A flag specifying whether to drop the \code{sd} column from the
 \code{.md} file after using it to round \code{estimate}, \code{lower} and \code{upper}.
@@ -95,8 +102,8 @@ adding trailing zeros beyond the digits of the value, while integer columns
 are not rounded.
 Significant trailing zeros are retained, commas are used as thousands
 separators for numbers of 1000 or more except in the columns named by
-\code{no_big_mark}, and numeric columns are padded with spaces to align their
-decimal points.
+\code{no_big_mark} and, if \code{no_big_mark_year} is \code{TRUE}, the year columns, and
+numeric columns are padded with spaces to align their decimal points.
 The \code{.md} file is not saved if \code{getOption("sbf.save_md")} is \code{FALSE}, in
 which case any existing \code{.md} file for the table is deleted.
 }
@@ -108,7 +115,8 @@ sbf_save_table(
   format_column = list(zscore ~ round(., 1))
 )
 sbf_save_table(ppc, round_as_estimate = "observed")
-sbf_save_table(counts, no_big_mark = "year")
+sbf_save_table(counts, no_big_mark = "tag")
+sbf_save_table(counts, no_big_mark_year = FALSE)
 }
 }
 \references{

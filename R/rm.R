@@ -53,6 +53,8 @@ rm_all <- function(ask, protect) {
   classes <- c(
     "objects",
     "data",
+    "spatial",
+    "excel",
     "numbers",
     "strings",
     "tables",

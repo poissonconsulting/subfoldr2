@@ -10,7 +10,8 @@ sbf_as_md(
   proportion = FALSE,
   format_column = list(),
   round_as_estimate = character(0),
-  no_big_mark = character(0)
+  no_big_mark = character(0),
+  no_big_mark_year = TRUE
 )
 }
 \arguments{
@@ -40,8 +41,14 @@ file to the same number of decimal places as \code{estimate} in the same row
 missing estimate are formatted as data. If \code{proportion = TRUE} the
 columns must also be proportions.}
 
-\item{no_big_mark}{A character vector of numeric columns (e.g. \code{year}) to
+\item{no_big_mark}{A character vector of numeric columns (e.g. \code{tag}) to
 format without commas as thousands separators in the \code{.md} file.}
+
+\item{no_big_mark_year}{A flag specifying whether to also format the year
+columns without commas as thousands separators in the \code{.md} file.
+The year columns are the numeric columns with year as a word of their
+name (e.g. \code{Year}, \code{brood_year}, and \code{StartYear} but not \code{Yearlings})
+whose values are all whole numbers from 1900 to 2100.}
 }
 \value{
 A character vector of the lines of the table in markdown format.
@@ -53,7 +60,8 @@ as the \code{.md} file saved by \code{\link[=sbf_save_table]{sbf_save_table()}} 
 \details{
 Numeric columns are right-aligned with their decimal points aligned using
 spaces and commas as thousands separators for numbers of 1000 or more
-except in the columns named by \code{no_big_mark}.
+except in the columns named by \code{no_big_mark} and, if \code{no_big_mark_year} is
+\code{TRUE}, the year columns.
 Other columns, including numbers stored as character, are left-aligned.
 List columns and the geometry column of sf objects are dropped.
 }
@@ -67,7 +75,8 @@ x <- data.frame(
 writeLines(sbf_as_md(x))
 writeLines(sbf_as_md(x, round = TRUE))
 writeLines(sbf_as_md(data.frame(year = 2025L, count = 1500L)))
-writeLines(sbf_as_md(data.frame(year = 2025L), no_big_mark = "year"))
+writeLines(sbf_as_md(data.frame(year = 2025L), no_big_mark_year = FALSE))
+writeLines(sbf_as_md(data.frame(tag = 2025L), no_big_mark = "tag"))
 }
 \seealso{
 \code{\link[=sbf_round_data]{sbf_round_data()}}

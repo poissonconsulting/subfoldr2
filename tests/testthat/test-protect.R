@@ -308,6 +308,33 @@ test_that("rm = TRUE with ask = FALSE errors on a folder with files when protect
   expect_identical(sbf_set_sub("sub2", rm = TRUE), "sub2")
 })
 
+test_that("rm = TRUE with ask = FALSE errors on excel or spatial files when protect is 'all'", {
+  local_main()
+  withr::local_options(sbf.protect = "all", sbf.ask = FALSE)
+
+  data <- data.frame(a = 1:2)
+  sbf_set_sub("excel")
+  sbf_save_excel(data)
+
+  expect_error(
+    sbf_set_sub("excel", rm = TRUE),
+    "^Directory '.*excel/excel' contains files and `protect` is \"all\"[.]$",
+    class = "chk_error"
+  )
+
+  spatial <- data.frame(index = 1)
+  spatial$geometry <- sf::st_point(c(0, 1)) |> sf::st_sfc()
+  spatial <- sf::st_as_sf(spatial, crs = 3264)
+  sbf_set_sub("spatial")
+  sbf_save_spatial(spatial)
+
+  expect_error(
+    sbf_set_sub("spatial", rm = TRUE),
+    "^Directory '.*spatial/spatial' contains files and `protect` is \"all\"[.]$",
+    class = "chk_error"
+  )
+})
+
 test_that("rm = TRUE with ask = TRUE deletes a folder with files when confirmed and protect is 'all'", {
   local_main()
   withr::local_options(sbf.protect = "all", usethis.quiet = TRUE)
