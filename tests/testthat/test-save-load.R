@@ -2996,6 +2996,28 @@ test_that("save sf as gpkgs with linstring column and sf point and all_sfc = FAL
   expect_error(sf::st_read(gpkg_sub_file))
 })
 
+test_that("sbf_set_sub(rm = TRUE) removes excel and spatial sub folders", {
+  sbf_reset()
+  path <- withr::local_tempdir()
+  sbf_set_main(path)
+  withr::defer(sbf_reset())
+
+  pt <- sf::st_as_sf(
+    data.frame(id = 1L, x = 1, y = 1),
+    coords = c("x", "y"),
+    crs = 4326
+  )
+  sbf_set_sub("sub")
+  sbf_save_excel(data.frame(x = 1), "df")
+  sbf_save_spatial(pt)
+  expect_true(dir.exists(file.path(path, "excel/sub")))
+  expect_true(dir.exists(file.path(path, "spatial/sub")))
+
+  sbf_set_sub("sub", rm = TRUE, ask = FALSE)
+  expect_false(dir.exists(file.path(path, "excel/sub")))
+  expect_false(dir.exists(file.path(path, "spatial/sub")))
+})
+
 test_that("`sbf_load_numbers_recursive()` drops based on file name.", {
   sbf_reset()
   sbf_set_main(file.path(withr::local_tempdir(), "output"))

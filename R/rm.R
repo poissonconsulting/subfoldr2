@@ -50,6 +50,8 @@ rm_all <- function(ask) {
   if (!ask || yesno(msg)) {
     unlink(file_path(main, "objects", sub), recursive = TRUE)
     unlink(file_path(main, "data", sub), recursive = TRUE)
+    unlink(file_path(main, "spatial", sub), recursive = TRUE)
+    unlink(file_path(main, "excel", sub), recursive = TRUE)
     unlink(file_path(main, "numbers", sub), recursive = TRUE)
     unlink(file_path(main, "strings", sub), recursive = TRUE)
     unlink(file_path(main, "tables", sub), recursive = TRUE)
