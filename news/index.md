@@ -1,5 +1,16 @@
 # Changelog
 
+## subfoldr2 1.0.1.9034
+
+### Bug fixes
+
+- Rm = TRUE also removes excel and spatial output (#241, \#242).
+
+### Features
+
+- Add protect argument and sbf.protect option to error instead of
+  replacing or removing existing output (#235).
+
 ## subfoldr2 1.0.1.9033
 
 ### Features
